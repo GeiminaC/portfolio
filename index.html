@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geimina Cipkutė — Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@100;200;300&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    /* ── RESET ───────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream:       #f4efe6;       /* soft, tactile linen cream (warm & gentle, not stark white) */
+      --olive:       #5a5e27;       /* olive green — Work section */
+      --olive-lt:    #7a7f3a;       /* lighter olive for accents */
+      --cherry:      #3d0812;       /* previous deep dark rich cherry */
+      --cherry-lt:   #6b1020;       /* slightly lighter cherry for hover */
+      --dark:        #2f1b1a;       /* near-black dark brown — Contact & text */
+      --muted:       #7d756d;       /* muted supporting text */
+      --rule:        #dfd8cc;       /* soft subtle border on cream */
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 200;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+
+    /* ═══════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 4rem;
+      background: rgba(244,239,230,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--cherry);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links { list-style: none; display: flex; gap: 1.5rem; }
+
+    .nav-links a {
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      position: relative;
+      transition: color .3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--cherry);
+      transition: width .35s ease;
+    }
+    .nav-links a:hover { color: var(--cherry); }
+    .nav-links a:hover::after { width: 100%; }
+
+
+    /* ═══════════════════════════════════════
+       HERO — editorial split with space for future photography
+       ═══════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      text-align: left;
+      padding: clamp(6.5rem, 11vh, 9.5rem) clamp(1.5rem, 7vw, 7rem) clamp(5rem, 9vh, 7rem);
+      /* soft, gentle warm cream gradient */
+      background-image: radial-gradient(ellipse 70% 60% at 50% 40%, #eae3d7 0%, var(--cream) 70%);
+    }
+
+    .hero-layout {
+      width: min(100%, 1180px);
+      margin: auto;
+      padding-right: clamp(280px, 40vw, 560px);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sketch-frame {
+      display: block;
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      width: clamp(280px, 42vw, 580px);
+      padding: 0;
+      border: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: transparent;
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-sketch-frame:focus-visible {
+      outline: 2px solid var(--cherry);
+      outline-offset: -4px;
+    }
+
+    .hero-sketch-picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-sketch {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: right center;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-sketch-frame:hover .hero-sketch {
+      transform: scale(1.02);
+    }
+
+    .hero-label {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin: 0 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.63rem;
+      font-weight: 300;
+      letter-spacing: clamp(0.18em, 0.8vw, 0.45em);
+      text-transform: uppercase;
+    }
+
+    .hero-label::before,
+    .hero-label::after {
+      content: '';
+      display: block;
+      width: clamp(18px, 4vw, 48px);
+      height: 1px;
+      flex-shrink: 0;
+      background: var(--rule);
+    }
+
+    /* Name */
+    .hero-name {
+      font-family: var(--serif);
+      line-height: 0.95;
+    }
+
+    @media (min-width: 769px) {
+      .hero-sketch-frame {
+        display: block;
+        width: min(50vw, 85vh);
+      }
+
+      .hero-sketch {
+        object-fit: cover;
+        object-position: center bottom;
+        mix-blend-mode: multiply;
+      }
+    }
+
+    .name-first,
+    .name-last {
+      display: block;
+      font-size: clamp(3rem, min(10.5vw, 13vh), 9.8rem);
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .name-first {
+      color: var(--dark);
+    }
+
+    .name-last {
+      color: var(--cherry);
+    }
+
+    /* Gradient rule — olive into cherry */
+    .hero-rule {
+      width: 100%;
+      max-width: 680px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--olive-lt), var(--cherry), transparent);
+      margin: 2.8rem 0 0;
+      opacity: 0.35;
+    }
+
+    .hero-subtitle {
+      font-family: var(--sans);
+      font-size: clamp(0.84rem, 1.3vw, 0.96rem);
+      font-weight: 200;
+      letter-spacing: 0.05em;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 480px;
+      margin-top: 1.8rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.4rem;
+      margin-top: 2.2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      font-size: 0.65rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-meta-sep {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--cherry);
+      opacity: 0.5;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 3.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--sans);
+      font-size: 0.63rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2.6rem;
+      border-radius: 0;
+      transition: all 0.35s ease;
+    }
+
+    .btn-primary {
+      background: var(--cherry);
+      color: var(--cream);
+      border: 1px solid var(--cherry);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--cherry);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--dark);
+      border: 1px solid var(--rule);
+    }
+    .btn-secondary:hover {
+      border-color: var(--olive);
+      color: var(--olive);
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      z-index: 2;
+      animation: sink 2.8s ease-in-out infinite;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--cherry), transparent);
+    }
+
+    .scroll-hint-label {
+      font-size: 0.58rem;
+      font-weight: 200;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes sink {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      55%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+
+    /* ═══════════════════════════════════════
+       COLOURED SECTIONS
+       Shared layout for Work, About, Contact
+       ═══════════════════════════════════════ */
+    .section {
+      min-height: 70vh;
+      min-height: 70svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    .image-reel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-block: 0.65rem;
+      background: #fff;
+    }
+
+    .image-reel-viewport {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      background: #fff;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      touch-action: pan-x pan-y;
+    }
+
+    .image-reel-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .image-reel-viewport.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .image-reel-viewport:focus-visible {
+      outline: 1px solid var(--cherry);
+      outline-offset: -2px;
+    }
+
+    .image-reel-track {
+      display: flex;
+      width: max-content;
+    }
+
+    .image-reel-group {
+      display: flex;
+      gap: clamp(0.8rem, 2vw, 1.5rem);
+      padding-right: clamp(0.8rem, 2vw, 1.5rem);
+    }
+
+    .image-reel-card {
+      flex: 0 0 auto;
+      width: clamp(190px, 24vw, 340px);
+      height: clamp(200px, 28vw, 360px);
+      position: relative;
+    }
+
+    .image-reel-open {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #fff;
+      cursor: inherit;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .image-reel-open img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .image-reel-card:hover {
+      z-index: 2;
+    }
+
+    .image-reel-viewport:not(.is-dragging) .image-reel-open:hover,
+    .image-reel-open:focus-visible {
+      z-index: 2;
+      transform: scale(1.05);
+      box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.22);
+    }
+
+    .image-reel-open:focus-visible {
+      outline: 2px solid var(--cherry);
+      outline-offset: 3px;
+    }
+
+    .image-reel-word {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.7rem;
+      padding: 0.4rem 0.55rem;
+      background: rgba(47, 27, 26, 0.78);
+      color: #fff;
+      font: 300 0.6rem var(--sans);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .image-reel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 2.35rem;
+      height: 2.35rem;
+      border: 1px solid var(--rule);
+      background: rgba(244, 239, 230, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--dark);
+      font: 200 1.4rem/1 var(--sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.82;
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .image-reel-arrow:hover {
+      opacity: 1;
+      background: var(--dark);
+      color: var(--cream);
+      border-color: var(--dark);
+    }
+
+    .image-reel-arrow--prev { left: 0.75rem; }
+    .image-reel-arrow--next { right: 0.75rem; }
+
+    .image-viewer {
+      position: fixed;
+      inset: 0;
+      width: min(94vw, 1100px);
+      max-height: 90vh;
+      max-height: 90svh;
+      margin: auto;
+      padding: 2.5rem 3.5rem 2rem;
+      border: 0;
+      background: var(--dark);
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    .image-viewer::backdrop {
+      background: rgba(18, 12, 12, 0.88);
+      backdrop-filter: blur(8px);
+    }
+
+    .image-viewer img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(90vh - 10.5rem);
+      max-height: calc(90svh - 10.5rem);
+      margin: auto;
+      object-fit: contain;
+    }
+
+    .image-viewer-close {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.85rem;
+      border: 0;
+      background: transparent;
+      color: var(--cream);
+      font: 300 2rem/1 var(--sans);
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      opacity: 0.75;
+      transition: opacity 0.2s ease;
+    }
+
+    .image-viewer-close:hover {
+      opacity: 1;
+    }
+
+    .image-viewer-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: rgba(47, 27, 26, 0.55);
+      color: var(--cream);
+      font: 200 1.8rem/1 var(--sans);
+      width: 2.5rem;
+      height: 3rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.75;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .image-viewer-nav:hover {
+      opacity: 1;
+      background: rgba(244, 239, 230, 0.14);
+    }
+
+    .image-viewer-nav--prev { left: 0.5rem; }
+    .image-viewer-nav--next { right: 0.5rem; }
+
+    .image-viewer-caption {
+      margin-top: 0.9rem;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-align: center;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .image-viewer-note {
+      margin: 0.55rem auto 0;
+      max-width: 560px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 200;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      text-align: center;
+      color: var(--cream);
+      opacity: 0.8;
+    }
+
+    .image-viewer-note:empty {
+      display: none;
+    }
+
+    @keyframes image-reel-scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    /* Section heading style */
+    .section-title {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-sub {
+      font-size: 0.65rem;
+      font-weight: 200;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-coming {
+      font-size: 0.65rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-top: 3rem;
+      border: 1px solid currentColor;
+      padding: 0.7rem 1.8rem;
+      display: inline-block;
+      opacity: 0.3;
+    }
+
+    /* ── WORK section — olive green #5A5E27 ── */
+    #work {
+      background: var(--olive);
+      color: var(--cream);
+      border-top: none;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem;
+      overflow-x: clip;
+    }
+
+    .work-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 4.5rem;
+      align-items: center;
+      text-align: left;
+    }
+
+    .work-header {
+      position: relative;
+    }
+
+    .work-header .section-title {
+      font-size: clamp(2.8rem, 4.4vw, 3.8rem);
+      margin-bottom: 0.6rem;
+      line-height: 1;
+    }
+
+    .work-header-line {
+      width: 48px;
+      height: 1px;
+      background: rgba(244, 239, 230, 0.3);
+      margin: 1.5rem 0 0;
+    }
+
+    .work-list {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.18);
+    }
+
+    /* Work item rows (expandable on click) */
+    .work-item {
+      border-top: 1px solid rgba(244, 239, 230, 0.18);
+      transition: background 0.3s ease;
+    }
+
+    .work-item:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .expand-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: block;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .expand-trigger:focus-visible {
+      outline: 1px solid rgba(244, 239, 230, 0.6);
+      outline-offset: -2px;
+    }
+
+    .work-item .expand-trigger {
+      padding: 2.2rem 1rem;
+      transition: padding-left 0.3s ease;
+    }
+
+    .work-item:hover .expand-trigger {
+      padding-left: 1.5rem;
+    }
+
+    .work-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .work-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 1.4rem;
+    }
+
+    .work-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--cream);
+      opacity: 0.45;
+    }
+
+    .work-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .work-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .work-role-year {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      white-space: nowrap;
+    }
+
+    .read-more-cue {
+      font-family: var(--sans);
+      font-size: 0.56rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.62;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: opacity 0.25s ease;
+    }
+
+    .expand-trigger:hover .read-more-cue {
+      opacity: 1;
+    }
+
+    .read-more-icon {
+      display: inline-block;
+      font-size: 0.85rem;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .expand-trigger[aria-expanded="true"] .read-more-icon {
+      transform: rotate(45deg);
+    }
+
+    .work-light-note {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 200;
+      letter-spacing: 0.03em;
+      line-height: 1.7;
+      opacity: 0.85;
+      max-width: 580px;
+      margin-left: 2.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-left: 2.5rem;
+    }
+
+    /* Smooth accordion panel */
+    .expand-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+
+    .expand-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .expand-panel-inner {
+      overflow: hidden;
+    }
+
+    .work-detail-body {
+      padding: 0 1rem 2.2rem 3.5rem;
+      max-width: 640px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 200;
+      letter-spacing: 0.03em;
+      line-height: 1.8;
+      opacity: 0.88;
+    }
+
+    .work-tag {
+      font-family: var(--sans);
+      font-size: 0.56rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid rgba(244, 239, 230, 0.2);
+      opacity: 0.7;
+      transition: all 0.25s ease;
+    }
+
+    .work-item:hover .work-tag {
+      border-color: rgba(244, 239, 230, 0.45);
+      opacity: 0.95;
+    }
+
+    /* ── ABOUT section — deep dark cherry #3D0812 ── */
+    #about {
+      background: var(--cherry);
+      color: var(--cream);
+      border-top: none;
+      min-height: 94vh;
+      min-height: 94svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem;
+      overflow-x: clip;
+    }
+
+    #education {
+      background: var(--dark);
+      color: var(--cream);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 701px) {
+      #about {
+        min-height: 90vh;
+        min-height: 90svh;
+        padding-bottom: 8rem;
+      }
+      #about .about-inner {
+        align-items: center;
+      }
+      #about .about-content {
+        justify-content: center;
+      }
+      #about .about-bio {
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+      #about .about-portrait-btn {
+        transform: none;
+      }
+    }
+
+    .education-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(210px, 0.8fr) minmax(0, 1.5fr);
+      gap: clamp(1.5rem, 3vw, 3rem);
+      align-items: center;
+      min-height: calc(100svh - 16rem);
+      text-align: left;
+    }
+
+    .education-header .section-title {
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      margin-bottom: 0.6rem;
+      line-height: 1;
+    }
+
+    .about-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 4.5rem;
+      align-items: start;
+      text-align: left;
+    }
+
+    .about-header {
+      position: relative;
+    }
+
+    .about-header .section-title {
+      font-size: clamp(3rem, 5vw, 4rem);
+      margin-bottom: 0.6rem;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .about-header-line {
+      width: 48px;
+      height: 1px;
+      background: rgba(244, 239, 230, 0.3);
+      margin: 1.5rem 0 0;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-bio-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .about-bio {
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.18);
+      margin-bottom: 2.2rem;
+    }
+
+    .about-portrait-btn {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 0.88;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      overflow: hidden;
+      align-self: center;
+      justify-self: center;
+      transform: translateY(-1.5rem);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .about-portrait-btn:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 4px;
+    }
+
+    .about-portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.82);
+      transition: transform 0.35s ease;
+    }
+
+    .about-portrait-btn:hover .about-portrait {
+      transform: scale(1.04);
+    }
+
+    .about-bio-lead {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+      line-height: 1.45;
+      font-weight: 400;
+      margin-bottom: 1.2rem;
+      color: var(--cream);
+      opacity: 0.95;
+    }
+
+    .about-bio-lead strong {
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .about-bio-text {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 200;
+      letter-spacing: 0.03em;
+      line-height: 1.85;
+      color: var(--cream);
+      opacity: 0.82;
+      max-width: 640px;
+    }
+
+    .about-sections {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .about-card {
+      padding: 2.2rem 1rem;
+      border-top: 1px solid rgba(244, 239, 230, 0.18);
+      border-bottom: 1px solid rgba(244, 239, 230, 0.18);
+      transition: background 0.3s ease, padding-left 0.3s ease;
+    }
+
+    .about-card:hover {
+      background: rgba(255, 255, 255, 0.025);
+      padding-left: 1.5rem;
+    }
+
+    .about-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+      cursor: pointer;
+    }
+
+    .about-card-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 1.4rem;
+    }
+
+    .about-card-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--cream);
+      opacity: 0.45;
+    }
+
+    .about-card-title {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .about-card-tag {
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .about-card-entry {
+      margin-left: 2.5rem;
+      border-top: 1px solid rgba(244, 239, 230, 0.10);
+    }
+
+    .about-card-entry .expand-trigger {
+      padding: 0.95rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .about-card-entry .expand-trigger:hover .about-entry-name {
+      opacity: 1;
+    }
+
+    .about-entry-summary {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .about-entry-name {
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      opacity: 0.9;
+      margin-bottom: 0.15rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .about-entry-brief {
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 200;
+      letter-spacing: 0.02em;
+      opacity: 0.65;
+    }
+
+    .about-entry-desc {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 200;
+      letter-spacing: 0.02em;
+      line-height: 1.7;
+      opacity: 0.82;
+      max-width: 580px;
+      padding-bottom: 1rem;
+    }
+
+    /* ── CONTACT section — near-black #2F1B1A ── */
+    #contact {
+      background: var(--dark);
+      color: var(--cream);       /* crisp cream text on dark */
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    /* Thin top border in contrasting color on each section */
+    #work::before,
+    #education::before,
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: rgba(255,255,255,0.10);
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: rgba(255,255,255,0.10);
+    }
+
+    /* ── CONTACT DETAILS ─────────────────────── */
+    .contact-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      margin-top: 1.5rem;
+      width: 100%;
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-intro {
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      opacity: 0.85;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      width: 100%;
+      text-align: left;
+    }
+
+    .contact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .contact-field--message {
+      grid-column: 1 / -1;
+    }
+
+    .contact-field label {
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(244, 239, 230, 0.3);
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream);
+      font: 300 0.9rem var(--sans);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 1px solid var(--cream);
+      outline-offset: 2px;
+    }
+
+    .contact-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .contact-form .btn-contact {
+      justify-self: start;
+      margin-top: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .contact-form-note {
+      align-self: center;
+      font-size: 0.7rem;
+      font-weight: 200;
+      opacity: 0.55;
+    }
+
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.4rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.8rem;
+      height: 2.8rem;
+      border: 1px solid rgba(244, 239, 230, 0.28);
+      color: var(--cream);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    .social-links svg {
+      display: block;
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .contact-label {
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+
+    .contact-value {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      text-decoration: none;
+      position: relative;
+      transition: opacity 0.3s ease;
+    }
+
+    a.contact-value:hover {
+      opacity: 0.75;
+    }
+
+    a.contact-value::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--cream);
+      transition: width 0.35s ease;
+    }
+
+    a.contact-value:hover::after {
+      width: 100%;
+    }
+
+    .btn-contact {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.63rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2.5rem;
+      border: 1px solid rgba(244, 239, 230, 0.35);
+      border-radius: 0;
+      color: var(--cream);
+      transition: all 0.35s ease;
+      margin-top: 1rem;
+    }
+
+    .btn-contact:hover {
+      border-color: var(--cream);
+      background: var(--cream);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ──────────────────────────────── */
+    .site-footer {
+      background: var(--dark);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .site-footer p {
+      font-size: 0.58rem;
+      font-weight: 200;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.35;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1.35rem 1.8rem;
+      }
+      #work, #about, #education {
+        padding: 6.5rem 2.2rem;
+      }
+      .work-inner,
+      .about-inner,
+      .education-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .education-inner {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+      .work-header,
+      .about-header,
+      .education-header {
+        position: static;
+      }
+      .work-light-note, .work-tags,
+      .about-card-entry {
+        margin-left: 0;
+      }
+    }
+
+    @media (min-width: 701px) and (max-width: 1050px) {
+      .education-inner {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 1rem 1.25rem;
+      }
+      .nav-logo {
+        font-size: 1.15rem;
+      }
+      .nav-links {
+        gap: 0.55rem;
+      }
+      .nav-links a {
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+      }
+      .section {
+        padding: 5rem 1.35rem;
+      }
+      #work, #about, #education {
+        padding: 5.5rem 1.35rem;
+      }
+      .about-bio-layout {
+        grid-template-columns: 1fr;
+      }
+      .about-portrait-btn {
+        max-width: 320px;
+        transform: none;
+        margin-top: 0;
+      }
+      .about-sections {
+        grid-template-columns: 1fr;
+      }
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+      .contact-field--message {
+        grid-column: auto;
+      }
+      .work-item .expand-trigger,
+      .about-card {
+        padding: 1.8rem 0;
+      }
+      .work-item:hover .expand-trigger,
+      .about-card:hover {
+        padding-left: 0;
+      }
+      .work-detail-body {
+        padding: 0 0 1.8rem 0;
+      }
+      .image-viewer {
+        padding: 2.5rem 1.2rem 1.5rem;
+      }
+      .image-viewer-nav {
+        width: 2rem;
+        height: 2.5rem;
+        font-size: 1.4rem;
+      }
+      .work-title-group, .about-card-title-group {
+        gap: 0.9rem;
+      }
+      .contact-grid {
+        gap: 1.8rem;
+        flex-direction: column;
+      }
+      .image-reel-card {
+        width: 190px;
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        height: auto;
+        min-height: 0;
+        display: block;
+        padding: 0 0 1rem;
+      }
+      .hero-layout {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0;
+        padding-right: 0;
+      }
+      .hero-sketch-frame {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 65vh;
+        height: 65svh;
+        aspect-ratio: auto;
+        z-index: 0;
+      }
+      .hero-sketch {
+        object-fit: cover;
+        object-position: center;
+        mix-blend-mode: multiply;
+      }
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin-top: -2.5rem;
+        padding: 0 1.35rem;
+        z-index: 1;
+        animation: mobile-hero-fade-up 0.8s ease both;
+      }
+      .hero-label {
+        display: none;
+        margin: 0;
+        gap: 0.75rem;
+      }
+      .hero-name {
+        line-height: 0.95;
+        text-shadow: 0 2px 8px rgba(47, 27, 26, 0.22);
+      }
+      .name-first,
+      .name-last {
+        font-size: clamp(3rem, 15vw, 4.5rem);
+      }
+      .hero-rule {
+        margin: 1rem 0 0;
+      }
+      .hero-subtitle {
+        margin: 0;
+        color: var(--dark);
+        font-size: 1rem;
+      }
+      .hero-sketch-frame {
+        animation: mobile-hero-fade-up 0.8s ease both;
+      }
+      .scroll-hint {
+        position: static;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        animation: none;
+        margin: 1.75rem auto 0.5rem;
+      }
+    }
+
+    @keyframes mobile-hero-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+      .hero-copy,
+      .hero-sketch-frame {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-height: 580px) {
+      .scroll-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .image-reel-open {
+        transition: none;
+      }
+      .image-reel-open:hover,
+      .image-reel-open:focus-visible {
+        transform: none;
+      }
+      .image-reel-viewport {
+        overflow-x: auto;
+      }
+      .image-reel-group[aria-hidden="true"] {
+        display: none;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav>
+    <a href="#hero" class="nav-logo">GC</a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ═══════ HERO — left-aligned ═══════ -->
+  <section id="hero" class="hero">
+
+    <div class="hero-layout">
+      <button
+        type="button"
+        class="hero-sketch-frame js-photo-trigger"
+        aria-label="Open full-size sketch"
+        data-alt="Sketches drawn in red and blue pencil"
+        data-word="Hand-Drawn Studies"
+        data-note="Pencil and ink studies — observing expression, contour, and movement before ideas reach the screen."
+      >
+        <picture class="hero-sketch-picture">
+          <source media="(max-width: 768px)" srcset="images/education-sketch-rotated.jpeg" />
+          <source media="(min-width: 769px)" srcset="images/hero-sketch-portrait.jpeg" />
+          <img class="hero-sketch" src="images/hero-sketch.jpg" alt="Sketches drawn in red and blue pencil" />
+        </picture>
+      </button>
+      <div class="hero-copy">
+        <p class="hero-label">
+          <span>Portfolio</span>
+        </p>
+
+        <h1 class="hero-name">
+          <span class="name-first">Geimina</span>
+          <span class="name-last">Cipkutė</span>
+        </h1>
+
+        <div class="hero-rule"></div>
+
+        <p class="hero-subtitle">
+          An intimate archive of film, culture, and creative production — documenting my path behind the screen.
+        </p>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span class="scroll-hint-label">Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════ ABOUT — deep cherry ═══════ -->
+  <section id="about" class="section">
+    <div class="about-inner">
+      <header class="about-header">
+        <p class="section-sub">Story &amp; Background</p>
+        <h2 class="section-title">About Me</h2>
+        <div class="about-header-line"></div>
+      </header>
+
+      <div class="about-content">
+        <div class="about-bio">
+          <div class="about-bio-layout">
+            <div>
+              <p class="about-bio-lead">
+                <strong>Hi, I’m Geimina.</strong> I’m 20, from Lithuania, and based in Berlin, where I study Creative Industries Management at SRH Berlin.
+              </p>
+              <p class="about-bio-text">
+                I’m ambitious, curious, and happiest in creative spaces where ideas turn into something people can feel. I’m learning how culture, business and media work together. I’m building my path into film one frame at a time: festivals, sets, and the people and stories behind the screen.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="about-portrait-btn js-photo-trigger"
+              aria-label="Open full-size photo of Geimina"
+              data-src="images/portrait-red-light.jpg"
+              data-alt="Geimina relaxing in a red-lit room"
+              data-word="Geimina · Berlin"
+              data-note="From Lithuania, studying Creative Industries Management in Berlin — building a path into film, culture, and visual production."
+            >
+              <img class="about-portrait" src="images/portrait-red-light.jpg" alt="Geimina relaxing in a red-lit room" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ EDUCATION & SKILLS — dark brown ═══════ -->
+  <section id="education" class="section">
+    <div class="education-inner">
+      <header class="education-header">
+        <p class="section-sub">Background &amp; Capabilities</p>
+        <h2 class="section-title">Education &amp; Skills</h2>
+        <div class="about-header-line"></div>
+      </header>
+
+      <div class="about-sections">
+        <article class="about-card">
+          <div class="about-card-top js-group-toggle" role="button" tabindex="0" aria-label="Toggle all Education entries">
+            <div class="about-card-title-group">
+              <span class="about-card-num">01</span>
+              <h3 class="about-card-title">Education</h3>
+            </div>
+            <span class="about-card-tag">Academics</span>
+          </div>
+
+          <div class="about-card-entry">
+            <button type="button" class="expand-trigger" aria-expanded="false">
+              <div class="about-entry-summary">
+                <h4 class="about-entry-name">SRH Berlin University of Applied Sciences · 2025 — Present</h4>
+                <p class="about-entry-brief">B.A. in Creative Industries Management</p>
+              </div>
+              <span class="read-more-cue"><span class="read-more-label">Read more</span><span class="read-more-icon">+</span></span>
+            </button>
+            <div class="expand-panel">
+              <div class="expand-panel-inner">
+                <p class="about-entry-desc">
+                  B.A. in Creative Industries Management — exploring the intersection of business, culture, and creative sectors including media, film, and the arts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card-entry">
+            <button type="button" class="expand-trigger" aria-expanded="false">
+              <div class="about-entry-summary">
+                <h4 class="about-entry-name">Vilnius Vytautas the Great Gymnasium · 2021 — 2025</h4>
+                <p class="about-entry-brief">Secondary Education</p>
+              </div>
+              <span class="read-more-cue"><span class="read-more-label">Read more</span><span class="read-more-icon">+</span></span>
+            </button>
+            <div class="expand-panel">
+              <div class="expand-panel-inner">
+                <p class="about-entry-desc">
+                  Secondary education with a strong emphasis on critical thinking, intercultural communication, and academic excellence.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card-entry">
+            <button type="button" class="expand-trigger" aria-expanded="false">
+              <div class="about-entry-summary">
+                <h4 class="about-entry-name">Vilnius Balys Dvarionas Music School · 2011 — 2023</h4>
+                <p class="about-entry-brief">12 Years Music Education · Choir &amp; Piano</p>
+              </div>
+              <span class="read-more-cue"><span class="read-more-label">Read more</span><span class="read-more-icon">+</span></span>
+            </button>
+            <div class="expand-panel">
+              <div class="expand-panel-inner">
+                <p class="about-entry-desc">
+                  12 years of specialized musical education in choir, solo piano, conducting, music history, and solfeggio. Awarded 1st place in a solo piano competition, performed in concerts at the Lithuanian National Philharmonic, and took part in musical productions alongside professional opera soloists and dancers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="about-card">
+          <div class="about-card-top js-group-toggle" role="button" tabindex="0" aria-label="Toggle all Skills entries">
+            <div class="about-card-title-group">
+              <span class="about-card-num">02</span>
+              <h3 class="about-card-title">Skills</h3>
+            </div>
+            <span class="about-card-tag">Capabilities</span>
+          </div>
+
+          <div class="about-card-entry">
+            <button type="button" class="expand-trigger" aria-expanded="false">
+              <div class="about-entry-summary">
+                <h4 class="about-entry-name">Languages</h4>
+                <p class="about-entry-brief">Lithuanian · English · German</p>
+              </div>
+              <span class="read-more-cue"><span class="read-more-label">Read more</span><span class="read-more-icon">+</span></span>
+            </button>
+            <div class="expand-panel">
+              <div class="expand-panel-inner">
+                <p class="about-entry-desc">
+                  Lithuanian (Native) · English (C1 — academic &amp; professional fluency) · German (Currently learning in Berlin)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card-entry">
+            <button type="button" class="expand-trigger" aria-expanded="false">
+              <div class="about-entry-summary">
+                <h4 class="about-entry-name">Creative &amp; Technical Skills</h4>
+                <p class="about-entry-brief">Production, Coordination &amp; Visual Tools</p>
+              </div>
+              <span class="read-more-cue"><span class="read-more-label">Read more</span><span class="read-more-icon">+</span></span>
+            </button>
+            <div class="expand-panel">
+              <div class="expand-panel-inner">
+                <p class="about-entry-desc">
+                  Creative Industries Management · Event Coordination &amp; Logistics · Intercultural Guest Relations · Adobe Photoshop · Microsoft Office
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ VISUAL REEL ═══════ -->
+  <section class="image-reel" aria-label="Visual inspiration">
+    <button class="image-reel-arrow image-reel-arrow--prev" id="reelPrev" type="button" aria-label="Scroll photos left">&lsaquo;</button>
+    <div class="image-reel-viewport" id="reelViewport" tabindex="0" aria-label="Scrollable moving image strip. Drag, swipe, or use arrow keys to browse.">
+      <div class="image-reel-track" id="reelTrack">
+        <div class="image-reel-group">
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" aria-label="Open full-size photo: Fresh figs" data-src="images/figs.jpg" data-alt="Fresh figs arranged on a plate" data-word="Story" data-note="Every film and exhibition begins with a human story — my goal in production is helping turn quiet ideas into something an audience can genuinely feel.">
+              <img src="images/figs.jpg" alt="" />
+              <span class="image-reel-word">Story</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" aria-label="Open full-size photo: Green olives" data-src="images/green-olives.jpg" data-alt="Green olives on a skewer" data-word="Craft" data-note="Twelve years of classical choir and piano training taught me that creative freedom comes from discipline — patient attention to detail makes a piece resonate.">
+              <img src="images/green-olives.jpg" alt="" />
+              <span class="image-reel-word">Craft</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" aria-label="Open full-size photo: Red wine glasses" data-src="images/red-wine.jpg" data-alt="Red wine glasses in warm light" data-word="Culture" data-note="From welcoming international guests at MO Museum in Vilnius to studying in Berlin, I am drawn to spaces where diverse cultural perspectives meet.">
+              <img src="images/red-wine.jpg" alt="" />
+              <span class="image-reel-word">Culture</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" aria-label="Open full-size photo: Raspberries" data-src="images/raspberries.jpg" data-alt="Raspberries in close-up" data-word="Creativity" data-note="Curious by nature, I thrive where music, visual aesthetics, and storytelling overlap — always searching for textures and atmospheres with emotional weight.">
+              <img src="images/raspberries.jpg" alt="" />
+              <span class="image-reel-word">Creativity</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" aria-label="Open full-size photo: Olive-green glass" data-src="images/olive-glass.jpg" data-alt="Sculptural olive-green glass" data-word="Vision" data-note="At SRH Berlin, I am learning how creative direction and management work hand in hand — building my path into film and production one frame at a time.">
+              <img src="images/olive-glass.jpg" alt="" />
+              <span class="image-reel-word">Vision</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" aria-label="Open full-size photo: City mural" data-src="images/city-mural.jpg" data-alt="Colorful mural on a city wall" data-word="Community" data-note="Volunteering at LT.kino goes Berlin showed me how cinema brings people together — behind every screening is teamwork, warmth, and shared energy.">
+              <img src="images/city-mural.jpg" alt="" />
+              <span class="image-reel-word">Community</span>
+            </button>
+          </div>
+        </div>
+        <div class="image-reel-group" aria-hidden="true">
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" tabindex="-1" aria-label="Open full-size photo: Fresh figs" data-src="images/figs.jpg" data-alt="Fresh figs arranged on a plate" data-word="Story" data-note="Every film and exhibition begins with a human story — my goal in production is helping turn quiet ideas into something an audience can genuinely feel.">
+              <img src="images/figs.jpg" alt="" />
+              <span class="image-reel-word">Story</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" tabindex="-1" aria-label="Open full-size photo: Green olives" data-src="images/green-olives.jpg" data-alt="Green olives on a skewer" data-word="Craft" data-note="Twelve years of classical choir and piano training taught me that creative freedom comes from discipline — patient attention to detail makes a piece resonate.">
+              <img src="images/green-olives.jpg" alt="" />
+              <span class="image-reel-word">Craft</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" tabindex="-1" aria-label="Open full-size photo: Red wine glasses" data-src="images/red-wine.jpg" data-alt="Red wine glasses in warm light" data-word="Culture" data-note="From welcoming international guests at MO Museum in Vilnius to studying in Berlin, I am drawn to spaces where diverse cultural perspectives meet.">
+              <img src="images/red-wine.jpg" alt="" />
+              <span class="image-reel-word">Culture</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" tabindex="-1" aria-label="Open full-size photo: Raspberries" data-src="images/raspberries.jpg" data-alt="Raspberries in close-up" data-word="Creativity" data-note="Curious by nature, I thrive where music, visual aesthetics, and storytelling overlap — always searching for textures and atmospheres with emotional weight.">
+              <img src="images/raspberries.jpg" alt="" />
+              <span class="image-reel-word">Creativity</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" tabindex="-1" aria-label="Open full-size photo: Olive-green glass" data-src="images/olive-glass.jpg" data-alt="Sculptural olive-green glass" data-word="Vision" data-note="At SRH Berlin, I am learning how creative direction and management work hand in hand — building my path into film and production one frame at a time.">
+              <img src="images/olive-glass.jpg" alt="" />
+              <span class="image-reel-word">Vision</span>
+            </button>
+          </div>
+          <div class="image-reel-card">
+            <button class="image-reel-open" type="button" tabindex="-1" aria-label="Open full-size photo: City mural" data-src="images/city-mural.jpg" data-alt="Colorful mural on a city wall" data-word="Community" data-note="Volunteering at LT.kino goes Berlin showed me how cinema brings people together — behind every screening is teamwork, warmth, and shared energy.">
+              <img src="images/city-mural.jpg" alt="" />
+              <span class="image-reel-word">Community</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="image-reel-arrow image-reel-arrow--next" id="reelNext" type="button" aria-label="Scroll photos right">&rsaquo;</button>
+  </section>
+
+  <dialog class="image-viewer" id="imageViewer" aria-labelledby="imageViewerCaption">
+    <button class="image-viewer-close" id="closeImageViewer" type="button" aria-label="Close image viewer">&times;</button>
+    <button class="image-viewer-nav image-viewer-nav--prev" id="prevImageViewer" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <button class="image-viewer-nav image-viewer-nav--next" id="nextImageViewer" type="button" aria-label="Next photo">&rsaquo;</button>
+    <img id="imageViewerImage" alt="" />
+    <p class="image-viewer-caption" id="imageViewerCaption"></p>
+    <p class="image-viewer-note" id="imageViewerNote"></p>
+  </dialog>
+
+  <!-- ═══════ WORK EXPERIENCE — olive ═══════ -->
+  <section id="work" class="section">
+    <div class="work-inner">
+      <header class="work-header js-group-toggle" role="button" tabindex="0" aria-label="Toggle all Work Experience entries" style="cursor: pointer;">
+        <p class="section-sub">Experience &amp; Production · 2024 — Present</p>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="work-header-line"></div>
+      </header>
+
+      <div class="work-list">
+        <article class="work-item">
+          <button type="button" class="expand-trigger" aria-expanded="false">
+            <div class="work-item-top">
+              <div class="work-title-group">
+                <span class="work-num">01</span>
+                <h3 class="work-title">LT.kino goes Berlin</h3>
+              </div>
+              <div class="work-meta-right">
+                <span class="work-role-year">Berlin · 2026</span>
+                <span class="read-more-cue"><span class="read-more-label">Read more</span><span class="read-more-icon">+</span></span>
+              </div>
+            </div>
+            <p class="work-light-note">
+              Festival logistics, Baltic cinema screening assistance &amp; cultural community engagement.
+            </p>
+            <div class="work-tags">
+              <span class="work-tag">Film Festival</span>
+              <span class="work-tag">Event Production</span>
+              <span class="work-tag">Guest Relations</span>
+            </div>
+          </button>
+          <div class="expand-panel">
+            <div class="expand-panel-inner">
+              <p class="work-detail-body">
+                Volunteered at the Lithuanian Film Festival in Berlin, supporting screening logistics, front-of-house guest welcoming, venue coordination, and intercultural audience engagement to showcase contemporary Baltic cinema in Berlin.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <button type="button" class="expand-trigger" aria-expanded="false">
+            <div class="work-item-top">
+              <div class="work-title-group">
+                <span class="work-num">02</span>
+                <h3 class="work-title">MO Museum Vilnius</h3>
+              </div>
+              <div class="work-meta-right">
+                <span class="work-role-year">Vilnius · 2024</span>
+                <span class="read-more-cue"><span class="read-more-label">Read more</span><span class="read-more-icon">+</span></span>
+              </div>
+            </div>
+            <p class="work-light-note">
+              Modern art exhibition guidance, intercultural visitor experience &amp; cultural event support.
+            </p>
+            <div class="work-tags">
+              <span class="work-tag">Contemporary Art</span>
+              <span class="work-tag">Visitor Experience</span>
+              <span class="work-tag">Museum Operations</span>
+            </div>
+          </button>
+          <div class="expand-panel">
+            <div class="expand-panel-inner">
+              <p class="work-detail-body">
+                Assisted museum staff in welcoming and guiding guests from Lithuania and abroad, developing strong interpersonal and intercultural communication skills while maintaining a welcoming visitor experience during exhibitions and cultural events.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════ CONTACT — near-black ═══════ -->
+  <section id="contact" class="section">
+    <p class="section-sub">Let's connect</p>
+    <h2 class="section-title">Get in Touch</h2>
+    
+    <div class="contact-container">
+      <p class="contact-intro">
+        Send a note about creative projects, collaborations, or inquiries.
+      </p>
+
+      <form class="contact-form" id="contactForm" action="mailto:gcipkute@gmail.com" method="post" enctype="text/plain">
+        <div class="contact-field">
+          <label for="contactEmail">Your email</label>
+          <input id="contactEmail" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="contact-field">
+          <label for="contactSubject">Subject</label>
+          <input id="contactSubject" name="subject" type="text" required />
+        </div>
+        <div class="contact-field contact-field--message">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="5" required></textarea>
+        </div>
+        <button class="btn-contact" type="submit">Send message</button>
+        <p class="contact-form-note">Your email app will open with the message ready to send.</p>
+      </form>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:gcipkute@gmail.com" class="contact-value" title="Open in your email app">gcipkute@gmail.com</a>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">Phone</span>
+          <a href="tel:+4915159154025" class="contact-value">+49 1515 9154025</a>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          <span class="contact-value" style="cursor: default;">Berlin, Germany</span>
+        </div>
+      </div>
+
+      <div class="social-links" aria-label="Social profiles">
+        <a href="https://www.linkedin.com/in/geimina-cipkutė-3a9407396" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V8.99h3.56v11.46ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/geiminacipkute/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="17.5" cy="6.8" r="1.1" fill="currentColor" />
+          </svg>
+        </a>
+        <a href="mailto:gcipkute@gmail.com" aria-label="Email Geimina at gcipkute@gmail.com" title="Open in your email app">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6.5h16v11H4z" stroke="currentColor" stroke-width="1.5" />
+            <path d="m4.5 7 7.5 5.7L19.5 7" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4.5 7v10.5" stroke="#4285F4" stroke-width="2" stroke-linecap="round" />
+            <path d="M19.5 7v10.5" stroke="#34A853" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="site-footer">
+    <p>© 2026 Geimina Cipkutė — All rights reserved.</p>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const formData = new FormData(contactForm);
+        const sender = formData.get('email');
+        const subject = formData.get('subject');
+        const message = formData.get('message');
+        const body = `From: ${sender}\n\n${message}`;
+        const mailto = `mailto:gcipkute@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailto;
+      });
+    }
+
+    // Unified full-size photo viewer for every image on the page
+    const imageViewer = document.getElementById('imageViewer');
+    const imageViewerImage = document.getElementById('imageViewerImage');
+    const imageViewerCaption = document.getElementById('imageViewerCaption');
+    const imageViewerNote = document.getElementById('imageViewerNote');
+    const closeImageViewer = document.getElementById('closeImageViewer');
+    const prevImageViewer = document.getElementById('prevImageViewer');
+    const nextImageViewer = document.getElementById('nextImageViewer');
+
+    // Unique ordered list of photos (excluding aria-hidden reel duplicates)
+    const uniqueTriggers = Array.from(document.querySelectorAll('.js-photo-trigger, .image-reel-open'))
+      .filter(el => !el.closest('[aria-hidden="true"]'));
+    let activePhotoIndex = 0;
+
+    function getTriggerData(trigger) {
+      const innerImg = trigger.querySelector('img');
+      const src = trigger.dataset.src || (innerImg ? (innerImg.currentSrc || innerImg.src) : '');
+      const alt = trigger.dataset.alt || (innerImg ? innerImg.alt : '');
+      const word = trigger.dataset.word || '';
+      const note = trigger.dataset.note || '';
+      return { src, alt, word, note };
+    }
+
+    function showPhotoAt(index) {
+      if (!uniqueTriggers.length || !imageViewer || !imageViewerImage || !imageViewerCaption) return;
+      activePhotoIndex = (index + uniqueTriggers.length) % uniqueTriggers.length;
+      const { src, alt, word, note } = getTriggerData(uniqueTriggers[activePhotoIndex]);
+      imageViewerImage.src = src;
+      imageViewerImage.alt = alt;
+      imageViewerCaption.textContent = word ? `${word} · ${activePhotoIndex + 1} / ${uniqueTriggers.length}` : `${activePhotoIndex + 1} / ${uniqueTriggers.length}`;
+      if (imageViewerNote) {
+        imageViewerNote.textContent = note;
+      }
+    }
+
+    function openViewerForTrigger(trigger) {
+      const { src, word } = getTriggerData(trigger);
+      let idx = uniqueTriggers.indexOf(trigger);
+      if (idx === -1) {
+        idx = uniqueTriggers.findIndex(item => {
+          const d = getTriggerData(item);
+          return d.src === src && d.word === word;
+        });
+      }
+      showPhotoAt(idx >= 0 ? idx : 0);
+      if (!imageViewer.open) {
+        imageViewer.showModal();
+      }
+    }
+
+    let suppressReelClick = false;
+
+    if (imageViewer && imageViewerImage && imageViewerCaption && closeImageViewer) {
+      document.addEventListener('click', event => {
+        if (suppressReelClick && event.target.closest('.image-reel-open')) {
+          suppressReelClick = false;
+          return;
+        }
+        const trigger = event.target.closest('.js-photo-trigger, .image-reel-open');
+        if (!trigger) return;
+        openViewerForTrigger(trigger);
+      });
+
+      if (prevImageViewer) {
+        prevImageViewer.addEventListener('click', () => showPhotoAt(activePhotoIndex - 1));
+      }
+      if (nextImageViewer) {
+        nextImageViewer.addEventListener('click', () => showPhotoAt(activePhotoIndex + 1));
+      }
+
+      closeImageViewer.addEventListener('click', () => imageViewer.close());
+
+      imageViewer.addEventListener('click', event => {
+        if (event.target === imageViewer) imageViewer.close();
+      });
+
+      imageViewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showPhotoAt(activePhotoIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showPhotoAt(activePhotoIndex + 1);
+        }
+      });
+    }
+
+    // Expandable "Read more" toggles for Work Experience, Education, and Skills
+    function setEntryExpanded(trigger, expand) {
+      const container = trigger.closest('.work-item, .about-card-entry');
+      const panel = container ? container.querySelector('.expand-panel') : null;
+      const label = trigger.querySelector('.read-more-label');
+      if (!panel) return;
+
+      trigger.setAttribute('aria-expanded', String(expand));
+      panel.classList.toggle('is-open', expand);
+      if (label) {
+        label.textContent = expand ? 'Read less' : 'Read more';
+      }
+    }
+
+    document.querySelectorAll('.expand-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        setEntryExpanded(trigger, !isOpen);
+      });
+    });
+
+    // Pressing the group heading (Education, Skills, Work Experience) expands/collapses all entries in that group
+    document.querySelectorAll('.js-group-toggle').forEach(header => {
+      const toggleGroup = () => {
+        const groupContainer = header.closest('.about-card, .work-inner');
+        if (!groupContainer) return;
+        const triggers = Array.from(groupContainer.querySelectorAll('.expand-trigger'));
+        if (!triggers.length) return;
+        const anyClosed = triggers.some(t => t.getAttribute('aria-expanded') !== 'true');
+        triggers.forEach(t => setEntryExpanded(t, anyClosed));
+      };
+
+      header.addEventListener('click', toggleGroup);
+      header.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleGroup();
+        }
+      });
+    });
+
+    // Interactive horizontal scrolling + gentle infinite auto-scroll for Visual Reel
+    const reelSection = document.querySelector('.image-reel');
+    const reelViewport = document.getElementById('reelViewport');
+    const reelTrack = document.getElementById('reelTrack');
+    const reelPrev = document.getElementById('reelPrev');
+    const reelNext = document.getElementById('reelNext');
+
+    if (reelSection && reelViewport && reelTrack) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isHoveringReel = false;
+      let isDraggingReel = false;
+      let isTouchingReel = false;
+      let manualPauseTimer = null;
+      let manualPaused = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let virtualScroll = 0;
+      let lastFrameTime = null;
+      let isAdjustingLoop = false;
+
+      function getLoopWidth() {
+        const duplicateGroup = reelTrack.querySelector('[aria-hidden="true"]');
+        if (!duplicateGroup || getComputedStyle(duplicateGroup).display === 'none') {
+          return 0;
+        }
+        return reelTrack.scrollWidth / 2;
+      }
+
+      function wrapScrollPosition() {
+        const loopWidth = getLoopWidth();
+        if (loopWidth <= 0) return;
+
+        if (reelViewport.scrollLeft >= loopWidth) {
+          isAdjustingLoop = true;
+          reelViewport.scrollLeft -= loopWidth;
+          virtualScroll = reelViewport.scrollLeft;
+          isAdjustingLoop = false;
+        } else if (reelViewport.scrollLeft <= 1) {
+          isAdjustingLoop = true;
+          reelViewport.scrollLeft += loopWidth;
+          virtualScroll = reelViewport.scrollLeft;
+          isAdjustingLoop = false;
+        }
+      }
+
+      function pauseAutoBriefly() {
+        manualPaused = true;
+        clearTimeout(manualPauseTimer);
+        manualPauseTimer = setTimeout(() => {
+          manualPaused = false;
+          virtualScroll = reelViewport.scrollLeft;
+        }, 1200);
+      }
+
+      // Initialize slightly into the track so scrolling left works immediately
+      window.addEventListener('load', () => {
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0 && reelViewport.scrollLeft === 0) {
+          reelViewport.scrollLeft = loopWidth;
+          virtualScroll = loopWidth;
+        }
+      });
+
+      reelViewport.addEventListener('scroll', () => {
+        if (isAdjustingLoop) return;
+        virtualScroll = reelViewport.scrollLeft;
+        if (!isDraggingReel) {
+          wrapScrollPosition();
+        }
+      }, { passive: true });
+
+      reelSection.addEventListener('mouseenter', () => { isHoveringReel = true; });
+      reelSection.addEventListener('mouseleave', () => { isHoveringReel = false; });
+
+      reelViewport.addEventListener('touchstart', () => {
+        isTouchingReel = true;
+        pauseAutoBriefly();
+      }, { passive: true });
+
+      reelViewport.addEventListener('touchend', () => {
+        isTouchingReel = false;
+        pauseAutoBriefly();
+      }, { passive: true });
+
+      // Mouse drag to scroll horizontally
+      reelViewport.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch' || event.button !== 0) return;
+        isDraggingReel = true;
+        suppressReelClick = false;
+        dragStartX = event.clientX;
+        dragStartScroll = reelViewport.scrollLeft;
+        reelViewport.classList.add('is-dragging');
+        pauseAutoBriefly();
+      });
+
+      window.addEventListener('pointermove', event => {
+        if (!isDraggingReel) return;
+        const dx = event.clientX - dragStartX;
+        if (Math.abs(dx) > 6) {
+          suppressReelClick = true;
+        }
+        reelViewport.scrollLeft = dragStartScroll - dx;
+        wrapScrollPosition();
+      });
+
+      function endDrag() {
+        if (!isDraggingReel) return;
+        isDraggingReel = false;
+        reelViewport.classList.remove('is-dragging');
+        virtualScroll = reelViewport.scrollLeft;
+        setTimeout(() => { suppressReelClick = false; }, 40);
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      // Left/Right arrow buttons & keyboard arrows
+      function scrollReelBy(delta) {
+        pauseAutoBriefly();
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0) {
+          if (delta < 0 && reelViewport.scrollLeft < Math.abs(delta) + 20) {
+            reelViewport.scrollLeft += loopWidth;
+          } else if (delta > 0 && reelViewport.scrollLeft > loopWidth * 1.5) {
+            reelViewport.scrollLeft -= loopWidth;
+          }
+        }
+        reelViewport.scrollBy({ left: delta, behavior: 'smooth' });
+      }
+
+      if (reelPrev) {
+        reelPrev.addEventListener('click', () => scrollReelBy(-320));
+      }
+      if (reelNext) {
+        reelNext.addEventListener('click', () => scrollReelBy(320));
+      }
+
+      reelViewport.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          scrollReelBy(-280);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          scrollReelBy(280);
+        }
+      });
+
+      // Gentle auto-scroll loop (~38px/sec) when idle
+      function tickReel(timestamp) {
+        if (lastFrameTime === null) lastFrameTime = timestamp;
+        const dt = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+        lastFrameTime = timestamp;
+
+        const viewerOpen = imageViewer && imageViewer.open;
+        const focusedInside = reelSection.contains(document.activeElement);
+
+        if (!reducedMotion && !isHoveringReel && !isDraggingReel && !isTouchingReel && !manualPaused && !viewerOpen && !focusedInside) {
+          const loopWidth = getLoopWidth();
+          if (loopWidth > 0) {
+            virtualScroll += 38 * dt;
+            if (virtualScroll >= loopWidth) {
+              virtualScroll -= loopWidth;
+            }
+            isAdjustingLoop = true;
+            reelViewport.scrollLeft = virtualScroll;
+            isAdjustingLoop = false;
+          }
+        }
+        requestAnimationFrame(tickReel);
+      }
+
+      requestAnimationFrame(tickReel);
+    }
+
+  </script>
+
+</body>
+</html>
